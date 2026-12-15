@@ -10,10 +10,12 @@
 header{padding:28px 16px 8px;text-align:center}
 .kicker{color:var(--ac);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
 h1{margin:.2em 0;font-size:clamp(1.6rem,5vw,2.4rem)}h1 span{color:var(--ac)}
-header .thanks{margin:.9em auto .2em;font-size:clamp(1.25rem,4vw,1.7rem);font-weight:700;letter-spacing:.01em}
-header .thanks::before,header .thanks::after{content:'';display:inline-block;width:2rem;height:2px;background:var(--ac);vertical-align:middle;margin:0 .6rem;border-radius:2px}
+header .thanks{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.9em auto .2em;font-size:clamp(1.25rem,4vw,1.7rem);font-weight:700;letter-spacing:.01em;text-align:center}
+header .thanks::before,header .thanks::after{content:'';flex:0 0 1.6rem;height:2px;background:var(--ac);border-radius:2px}
 header .thanks-sub{color:var(--mut);margin:.2em auto;max-width:34rem;padding:0 8px}
 .dls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;padding:14px 12px 18px}
+.note{color:var(--mut);font-size:.82rem;text-align:center;margin:-6px auto 18px;padding:0 14px;max-width:40rem}
+.note a{color:var(--fg)}
 .dls a{color:#fff;border-radius:999px;padding:10px 18px;text-decoration:none;background:var(--ac)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;padding:0 8px 32px;max-width:1300px;margin:auto}
 .grid a{display:block;aspect-ratio:3/2;background:#241f1b;overflow:hidden}
@@ -21,12 +23,15 @@ header .thanks-sub{color:var(--mut);margin:.2em auto;max-width:34rem;padding:0 8
 .grid a:hover img{transform:scale(1.04)}
 footer{text-align:center;color:var(--mut);font-size:.9rem;padding:24px 16px 40px;border-top:1px solid #2a2420}
 footer a{color:var(--fg)}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:5}
+#top.on{opacity:1;pointer-events:auto;transform:none}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;flex-direction:column;z-index:10}
 #lb.on{display:flex}
 #lb .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px 10px}
 #lb .bar #cnt{color:var(--mut);font-size:.85rem;flex:1 1 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lb .bar .act{display:flex;gap:8px;flex:1 1 auto;justify-content:flex-end}
 #lb .bar a{white-space:nowrap}
+#lb .bar a.sec{background:transparent;border-color:transparent;color:var(--mut);font-size:.85rem;text-decoration:underline}
 #lb .bar a,#lb .bar button,#lb .nav{background:#241f1b;color:var(--fg);border:1px solid #3a322c;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none}
 #lb .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
 #lb img{max-width:100%;max-height:100%;object-fit:contain}
@@ -40,6 +45,7 @@ footer a{color:var(--fg)}
 <p class="thanks-sub">Por correr, colaborar, animar y acompañarnos. Sin vosotros este día no sería posible. Aquí tenéis los recuerdos.</p>
 </header>
 <div class="dls"><a href="https://drive.google.com/drive/folders/18Bwr7E9cV54MWVO7L5-nVSlEigsbrBnl" target="_blank" rel="noopener">Descargar todas, calidad completa (Drive)</a></div>
+<p class="note">¿Sales tú o tu hijo/a y prefieres que quitemos una foto? <a href="mailto:memorial.arganda@gmail.com?subject=Retirar%20foto%20Memorial%20P23">Escríbenos</a> y la retiramos enseguida.</p>
 <main class="grid" id="grid"></main>
 <footer>
 Esta página es privada: compártela solo con quien estuvo en el memorial.<br>
@@ -47,8 +53,9 @@ Si apareces tú o tu hijo/a y prefieres que retiremos una foto, escribe a
 <a href="mailto:memorial.arganda@gmail.com?subject=Retirar%20foto%20Memorial%20P23">memorial.arganda@gmail.com</a>
 indicando el nombre de la foto (se ve al abrirla) y la quitaremos enseguida.
 </footer>
+<button id="top" type="button" aria-label="Volver al principio">↑</button>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotos">
-<div class="bar"><span id="cnt"></span><span class="act"><a id="dl" rel="noopener">Descargar original</a><button id="x" aria-label="Cerrar">✕</button></span></div>
+<div class="bar"><span id="cnt"></span><span class="act"><a id="rm" class="sec">Pedir retirada</a><a id="dl" rel="noopener">Descargar original</a><button id="x" aria-label="Cerrar">✕</button></span></div>
 <div class="stage"><button class="nav prev" aria-label="Anterior">‹</button><img id="big" alt=""><button class="nav next" aria-label="Siguiente">›</button></div>
 </div>
 <script>
@@ -61,8 +68,12 @@ a.onclick=e=>{e.preventDefault();open(i)};grid.append(a)});
 const lb=document.getElementById('lb'),big=document.getElementById('big'),dl=document.getElementById('dl'),cnt=document.getElementById('cnt');
 function open(i){idx=(i+L.length)%L.length;const p=L[idx];
 big.src='fotos/'+p[0];dl.href='https://drive.google.com/uc?export=download&id='+DRIVE[p[0]];
+document.getElementById('rm').href='mailto:memorial.arganda@gmail.com?subject='+encodeURIComponent('Retirar foto '+p[0])+'&body='+encodeURIComponent('Hola, solicito que se retire la foto '+p[0]+' de la galería.');
 cnt.textContent=p[0].replace('.jpg','')+' · '+(idx+1)+'/'+L.length;lb.classList.add('on')}
 const close=()=>lb.classList.remove('on');
+const topb=document.getElementById('top');
+addEventListener('scroll',()=>topb.classList.toggle('on',scrollY>600),{passive:true});
+topb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 document.getElementById('x').onclick=close;
 lb.querySelector('.prev').onclick=()=>open(idx-1);lb.querySelector('.next').onclick=()=>open(idx+1);
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(idx-1);if(e.key==='ArrowRight')open(idx+1)});
