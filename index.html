@@ -10,7 +10,9 @@
 header{padding:28px 16px 8px;text-align:center}
 .kicker{color:var(--ac);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
 h1{margin:.2em 0;font-size:clamp(1.6rem,5vw,2.4rem)}h1 span{color:var(--ac)}
-header p{color:var(--mut);margin:.3em auto;max-width:42rem}
+header .thanks{margin:.9em auto .2em;font-size:clamp(1.25rem,4vw,1.7rem);font-weight:700;letter-spacing:.01em}
+header .thanks::before,header .thanks::after{content:'';display:inline-block;width:2rem;height:2px;background:var(--ac);vertical-align:middle;margin:0 .6rem;border-radius:2px}
+header .thanks-sub{color:var(--mut);margin:.2em auto;max-width:34rem;padding:0 8px}
 .dls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;padding:14px 12px 18px}
 .dls a{color:#fff;border-radius:999px;padding:10px 18px;text-decoration:none;background:var(--ac)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;padding:0 8px 32px;max-width:1300px;margin:auto}
@@ -34,7 +36,8 @@ footer a{color:var(--fg)}
 <header>
 <div class="kicker">XXXII Memorial</div>
 <h1>Memorial <span>Bomberos P23</span> · Fotos</h1>
-<p>664 fotos por orden cronológico. Toca una para verla grande y descargarla.</p>
+<h2 class="thanks">¡Gracias por vuestra participación!</h2>
+<p class="thanks-sub">Por correr, colaborar, animar y acompañarnos. Sin vosotros este día no sería posible. Aquí tenéis los recuerdos.</p>
 </header>
 <div class="dls"><a href="https://drive.google.com/drive/folders/18Bwr7E9cV54MWVO7L5-nVSlEigsbrBnl" target="_blank" rel="noopener">Descargar todas, calidad completa (Drive)</a></div>
 <main class="grid" id="grid"></main>
