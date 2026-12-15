@@ -21,8 +21,10 @@ footer{text-align:center;color:var(--mut);font-size:.9rem;padding:24px 16px 40px
 footer a{color:var(--fg)}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;flex-direction:column;z-index:10}
 #lb.on{display:flex}
-#lb .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:10px}
-#lb .bar span{color:var(--mut)}
+#lb .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px 10px}
+#lb .bar #cnt{color:var(--mut);font-size:.85rem;flex:1 1 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb .bar .act{display:flex;gap:8px;flex:1 1 auto;justify-content:flex-end}
+#lb .bar a{white-space:nowrap}
 #lb .bar a,#lb .bar button,#lb .nav{background:#241f1b;color:var(--fg);border:1px solid #3a322c;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none}
 #lb .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
 #lb img{max-width:100%;max-height:100%;object-fit:contain}
@@ -43,7 +45,7 @@ Si apareces tú o tu hijo/a y prefieres que retiremos una foto, escribe a
 indicando el nombre de la foto (se ve al abrirla) y la quitaremos enseguida.
 </footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotos">
-<div class="bar"><span id="cnt"></span><span><a id="dl" rel="noopener">Descargar original</a> <button id="x" aria-label="Cerrar">✕</button></span></div>
+<div class="bar"><span id="cnt"></span><span class="act"><a id="dl" rel="noopener">Descargar original</a><button id="x" aria-label="Cerrar">✕</button></span></div>
 <div class="stage"><button class="nav prev" aria-label="Anterior">‹</button><img id="big" alt=""><button class="nav next" aria-label="Siguiente">›</button></div>
 </div>
 <script>
